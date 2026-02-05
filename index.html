@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ARKOS - Feira Revestir</title>
+
+<style>
+/* ===== BASE ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f2f2f2;
+}
+
+/* ===== APP CONTAINER ===== */
+.app {
+    background: white;
+    min-height: 100vh;
+}
+
+@media (min-width: 900px) {
+    .app {
+        max-width: 520px;
+        margin: 30px auto;
+        border-radius: 16px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        min-height: auto;
+        overflow: hidden;
+    }
+}
+
+/* ===== HEADER ===== */
+.header {
+    background: #2a2a2a;
+    color: white;
+    padding: 16px;
+    text-align: center;
+}
+
+/* ===== TABS ===== */
+.tabs {
+    display: flex;
+    position: sticky;
+    top: 0;
+    background: white;
+    border-bottom: 1px solid #ddd;
+    z-index: 10;
+}
+
+.tabs button {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    background: none;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.tabs button.active {
+    border-bottom: 3px solid #2a2a2a;
+    color: #2a2a2a;
+}
+
+/* ===== CONTENT ===== */
+.content { padding: 16px; }
+
+/* ===== FORM ===== */
+label {
+    display: block;
+    margin-top: 14px;
+    font-size: 14px;
+    color: #333;
+}
+
+/* Inputs arredondados + hover/focus delicado */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 16px 18px;
+    margin-top: 6px;
+    margin-bottom: 16px;
+    border-radius: 999px; /* cápsula total */
+    border: 1px solid #ddd;
+    font-size: 15px;
+    background: #fafafa;
+    transition: all 0.25s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #2a2a2a;
+    background: #fff;
+}
+
+/* Textarea NÃO deve ser cápsula */
+textarea {
+    border-radius: 18px;
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Títulos de seção com espaçamento */
+h4 {
+    margin-top: 32px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: #111;
+}
+
+/* ===== BOTÕES ===== */
+.form-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+button {
+    padding: 16px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s ease;
+}
+
+button.primary {
+    background: #2a2a2a;
+    color: #fff;
+}
+
+button.primary:hover {
+    background: #1f1f1f;
+    transform: translateY(-1px);
+}
+
+button.primary:active { transform: translateY(0); }
+
+button.secondary {
+    background: #eaeaea;
+    color: #111;
+}
+
+button.secondary:hover {
+    background: #dcdcdc;
+    transform: translateY(-1px);
+}
+
+button.secondary:active { transform: translateY(0); }
+
+/* ===== CARDS ===== */
+.card {
+    background: #f9f9f9;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+/* ===== LEADS ===== */
+.lead {
+    border: 1px solid #ddd;
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    background: #fafafa;
+}
+
+.lead small {
+    display: block;
+    margin-top: 6px;
+    color: #666;
+}
+
+/* Botão excluir por lead */
+.delete-btn {
+    margin-top: 10px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: #2a2a2a;   
+    color: #fff;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.delete-btn:hover {
+    background: #1f1f1f;
+    transform: translateY(-1px);
+}
+
+
+/* ===== STATS ===== */
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.stat {
+    background: #2a2a2a;
+    color: white;
+    padding: 18px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.stat h2 { margin-top: 8px; }
+
+/* ===== UTIL ===== */
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+<div class="app">
+
+    <div class="header">
+        <h3>Captação Feira</h3>
+    </div>
+
+    <div class="tabs">
+        <button onclick="openTab('form')" id="tab-form" class="active">Formulário</button>
+        <button onclick="openTab('leads')" id="tab-leads">Leads</button>
+        <button onclick="openTab('stats')" id="tab-stats">Status</button>
+    </div>
+
+    <!-- FORM -->
+    <div id="form" class="content">
+        <div class="card">
+
+            <label>Nome</label>
+            <input id="nome" />
+
+            <label>Sobrenome *</label>
+            <input id="sobrenome" required />
+
+            <label>WhatsApp *</label>
+            <input id="whatsapp" />
+
+            <label>Email</label>
+            <input id="email" />
+
+            <label>Empresa</label>
+            <input id="empresa" />
+
+            <h4>QUALIFICAÇÃO</h4>
+
+            <label>Tipo de Cliente</label>
+            <select id="tipoCliente">
+                <option>Arquiteto</option>
+                <option>Construtora</option>
+                <option>Cliente Final</option>
+                <option>Engenharia</option>
+                <option>Incorporadora</option>
+                <option>Instaladores</option>
+                <option>Outros</option>
+            </select>
+
+            <label>Origem</label>
+            <select id="origem">
+                <option>Feira Revestir</option>
+                <option>Website</option>
+                <option>Instagram</option>
+                <option>Facebook</option>
+                <option>Whatsapp</option>
+            </select>
+
+            <h4>LOCALIZAÇÃO</h4>
+
+            <label>Estado</label>
+            <select id="estado">
+                <option>Acre</option>
+                <option>Alagoas</option>
+                <option>Amapá</option>
+                <option>Amazonas</option>
+                <option>Bahia</option>
+                <option>Ceará</option>
+                <option>Distrito Federal</option>
+                <option>Espírito Santo</option>
+                <option>Goiás</option>
+                <option>Internacional</option>
+                <option>Maranhão</option>
+                <option>Mato Grosso</option>
+                <option>Mato Grosso do Sul</option>
+                <option>Minas Gerais</option>
+                <option>Pará</option>
+                <option>Paraíba</option>
+                <option>Paraná</option>
+                <option>Pernambuco</option>
+                <option>Piauí</option>
+                <option>Rio de Janeiro</option>
+                <option>Rio Grande do Norte</option>
+                <option>Rio Grande do Sul</option>
+                <option>Rondônia</option>
+                <option>Roraima</option>
+                <option>Santa Catarina</option>
+                <option>São Paulo</option>
+                <option>Sergipe</option>
+                <option>Tocantins</option>
+            </select>
+
+            <label>Observações</label>
+            <textarea id="obs"></textarea>
+
+            <div class="form-actions">
+                <button class="primary" onclick="salvarLead()">Enviar</button>
+                <button class="secondary" onclick="limpar()">Limpar</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- LEADS -->
+    <div id="leads" class="content hidden">
+        <div class="card">
+            <div id="listaLeads"></div>
+        </div>
+    </div>
+
+    <!-- STATUS -->
+    <div id="stats" class="content hidden">
+        <div class="stats">
+            <div class="stat">
+                <div>Total Leads</div>
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="stat">
+                <div>Captados Hoje</div>
+                <h2 id="hoje">0</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+/* ===== TABS ===== */
+function openTab(tab) {
+    document.getElementById('form').classList.add('hidden');
+    document.getElementById('leads').classList.add('hidden');
+    document.getElementById('stats').classList.add('hidden');
+
+    document.getElementById(tab).classList.remove('hidden');
+
+    document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+
+    renderLeads();
+    atualizarStats();
+}
+
+/* ===== LOCAL STORAGE ===== */
+function getLeads() {
+    return JSON.parse(localStorage.getItem('arkos_leads') || '[]');
+}
+
+function salvarLocal(leads) {
+    localStorage.setItem('arkos_leads', JSON.stringify(leads));
+}
+
+/* ===== SALVAR LEAD ===== */
+function salvarLead() {
+    const sobrenome = document.getElementById('sobrenome').value.trim();
+    const whatsapp = document.getElementById('whatsapp').value.trim();
+
+    if (!sobrenome || !whatsapp) {
+        alert('Sobrenome e WhatsApp são obrigatórios');
+        return;
+    }
+
+    const lead = {
+        nome: document.getElementById('nome').value.trim(),
+        sobrenome,
+        whatsapp,
+        email: document.getElementById('email').value.trim(),
+        empresa: document.getElementById('empresa').value.trim(),
+        tipoCliente: document.getElementById('tipoCliente').value,
+        origem: document.getElementById('origem').value,
+        estado: document.getElementById('estado').value,
+        obs: document.getElementById('obs').value.trim(),
+        dataISO: new Date().toISOString(),
+        data: new Date().toLocaleString('pt-BR')
+    };
+
+    const leads = getLeads();
+    leads.unshift(lead);
+    salvarLocal(leads);
+
+    limpar();
+    renderLeads();
+    atualizarStats();
+
+    openTab('leads');
+}
+
+/* ===== EXCLUIR LEAD ===== */
+function excluirLead(index) {
+    const ok = confirm('Deseja realmente excluir este lead?');
+    if (!ok) return;
+
+    const leads = getLeads();
+    leads.splice(index, 1);
+    salvarLocal(leads);
+
+    renderLeads();
+    atualizarStats();
+}
+
+/* ===== RENDER LEADS ===== */
+function renderLeads() {
+    const leads = getLeads();
+    const container = document.getElementById('listaLeads');
+
+    if (!container) return;
+
+    container.innerHTML = '';
+
+    if (leads.length === 0) {
+        container.innerHTML = '<p>Nenhum lead cadastrado ainda</p>';
+        return;
+    }
+
+    leads.forEach((l, index) => {
+        container.innerHTML += `
+            <div class="lead">
+                <strong>${escapeHtml(l.nome)} ${escapeHtml(l.sobrenome)}</strong><br>
+                ${escapeHtml(l.whatsapp)}<br>
+                ${escapeHtml(l.tipoCliente)}<br>
+                <small>${escapeHtml(l.data)}</small>
+
+                <button class="delete-btn" onclick="excluirLead(${index})">
+                    Excluir
+                </button>
+            </div>
+        `;
+    });
+}
+
+/* ===== STATS ===== */
+function atualizarStats() {
+    const leads = getLeads();
+
+    const totalEl = document.getElementById('total');
+    const hojeEl = document.getElementById('hoje');
+
+    if (!totalEl || !hojeEl) return;
+
+    totalEl.innerText = leads.length;
+
+    const hojeStr = new Date().toISOString().slice(0, 10);
+    const hojeCount = leads.filter(l => (l.dataISO || '').slice(0, 10) === hojeStr).length;
+
+    hojeEl.innerText = hojeCount;
+}
+
+/* ===== UTIL ===== */
+function limpar() {
+    document.querySelectorAll('#form input').forEach(i => i.value = '');
+    document.querySelectorAll('#form textarea').forEach(t => t.value = '');
+    document.querySelectorAll('#form select').forEach(s => s.selectedIndex = 0);
+}
+
+/* Evita XSS básico ao renderizar */
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+}
+
+/* ===== INIT ===== */
+renderLeads();
+atualizarStats();
+</script>
+
+</body>
+</html>
